@@ -19,14 +19,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hammadrizvi-csd/Chatify.git"
+    "url": "git+https://github.com/hammadrizvi-dev/Chatify.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Hammad Rizvi",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/hammadrizvi-csd/Chatify/issues"
+    "url": "https://github.com/hammadrizvi-dev/Chatify/issues"
   },
-  "homepage": "https://github.com/hammadrizvi-csd/Chatify#readme"
+  "homepage": "https://github.com/hammadrizvi-dev/Chatify#readme"
 }

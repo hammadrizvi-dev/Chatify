@@ -1,86 +1,64 @@
-# 💬 Chatify App
+# Chatify
 
-A real-time chat application built with modern web technologies.
+Real-time web messaging app built with Node.js, Express, MongoDB, JWT auth, and Socket.IO (`public/` frontend served directly over Express).
 
----
+## Message Flow (Socket.IO and MongoDB)
 
-## 🚀 Local Setup
+```mermaid
+sequenceDiagram
+    participant Sender
+    participant SocketServer as Socket.IO Server
+    participant MongoDB
+    participant Receiver
 
-### 📥 Clone the Repository
-
-```bash
-git clone https://github.com/your-username/chatify.git
-cd chatify
+    Sender->>SocketServer: join(handle)
+    SocketServer-->>Sender: online_users
+    Sender->>SocketServer: private message { from, to, message }
+    SocketServer->>MongoDB: Message.save()
+    SocketServer-->>Sender: message_status (sent)
+    SocketServer->>Receiver: private message + dbId
+    SocketServer-->>Sender: message_status (delivered)
+    Receiver->>SocketServer: mark_read { from, to }
+    SocketServer-->>Sender: messages_read
 ```
 
----
+## Core Features
 
-### 📦 Install Dependencies
+- Real-time 1-to-1 messaging, online presence (`online_users`), and typing indicators (`typing`)
+- Read receipts (`mark_read` / `messages_read`) and delete-for-everyone support (`delete_message`)
+- JWT route authentication, Multer media uploads, and OTP mail setup via Nodemailer (see [`DEPLOY_GUIDE.md`](DEPLOY_GUIDE.md))
+- MongoDB schemas (`User`, `Message`) managed with Mongoose
+
+## Local Setup
 
 ```bash
+git clone https://github.com/hammadrizvi-dev/Chatify.git
+cd Chatify
 npm install
 ```
 
----
-
-### 🔐 Environment Variables
-
-Create a `.env` file in the root directory:
-
-```bash
-touch .env
-```
-
-Add the following inside `.env`:
+Create a `.env` file in the project root:
 
 ```env
 MONGO_URI=your_mongodb_connection_string_here
 PORT=4000
 ```
 
-### 🔑 Notes:
-
-* Replace `MONGO_URI` with your MongoDB connection string (MongoDB Atlas or local DB)
----
-
-### ▶️ Run the Application
+Start the server:
 
 ```bash
 npm run start
 ```
 
----
+Open `http://localhost:4000` in your browser.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-* Node.js
-* Express.js
-* MongoDB
-* Socket.IO (for real-time chat)
+- Node.js and Express 5
+- MongoDB and Mongoose
+- Socket.IO 4
+- JWT (`jsonwebtoken`), `bcrypt`, `multer`, `nodemailer`
 
----
+## Author
 
-## 📌 Features
-
-* Real-time messaging
-* User authentication
-* Secure backend with JWT
-* MongoDB database integration
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-## 🙌 Contributing
-
-Feel free to fork this repo and submit pull requests!
-
----
-
-.env
-
-node_modules/
+Built by **Hammad Rizvi** ([Portfolio](https://hammadrizvi.tech/) | [Hammadrizvi346@gmail.com](mailto:Hammadrizvi346@gmail.com)).
